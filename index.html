@@ -9,26 +9,35 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef3ea,#0d0f12);--card:#16191e;--ink:light-dark(#11140f,#f2f5ef);--cardInk:#f5f7f2;--rim:#3fd15a;--rimDim:light-dark(#2a9a40,#2a7d3a);--gold:#ffc21a;--mut:light-dark(#4b5546,#9aa596);--field:light-dark(#fff,#1d2127);--line:light-dark(#c9d3c3,#2c323a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,.ult h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;margin:0}
+h1,h2,.tile b{font-family:"Lilita One",Impact,sans-serif;font-weight:400;margin:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1240px;margin:auto;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 56px}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
 .top h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
 .top h1 span{color:var(--rim)}
 .top p{margin:6px 0 0;color:var(--mut)}
 .top a{color:var(--rim);font-weight:800}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools input,.tools select{height:44px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
-.count{margin:0 0 12px;color:var(--mut);font-size:14px}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.ult{background:var(--card);color:var(--cardInk);border:3px solid var(--rim);border-radius:16px;padding:16px;box-shadow:0 5px 0 var(--rimDim);text-align:center}
-.ult h3{font-size:24px;line-height:1.08;text-transform:uppercase}
-.ult hr{border:0;border-top:2px solid #2c323a;margin:12px 0}
-.ult .fx{font-weight:800;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
-.ult .unit{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:#0b1a0e;background:var(--gold);border-radius:999px;padding:3px 10px}
-.ult .meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;color:#9aa596}
-.ult .dur{font-family:"Lilita One",sans-serif;color:var(--rim);font-size:18px;white-space:nowrap}
+.top input{height:44px;width:min(260px,100%);border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--rim);border-color:var(--rim);color:#0b1a0e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card);color:var(--cardInk);border:3px solid var(--rim);border-radius:16px;padding:14px 10px 12px;box-shadow:0 4px 0 var(--rimDim);cursor:pointer;font:inherit;transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}
+.emb{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-size:30px;color:#0b0d10;overflow:hidden}
+.emb img{width:100%;height:100%;object-fit:cover}
+.tile b{font-size:18px;line-height:1.1;text-align:center}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;color:#0b0d10}
 .empty{grid-column:1/-1;border:3px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mut)}
+dialog{width:min(440px,calc(100% - 32px));background:var(--card);color:var(--cardInk);border:4px solid var(--rim);border-radius:20px;padding:22px;text-align:center;box-shadow:0 6px 0 var(--rimDim)}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:30px;line-height:1.05;text-transform:uppercase;margin-top:10px}
+dialog .emb{margin:auto;width:96px;height:96px;font-size:40px}
+dialog hr{border:0;border-top:2px solid #2c323a;margin:14px 0}
+dialog .fx{font-weight:800;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+dialog .dur{font-family:"Lilita One",sans-serif;color:var(--rim);font-size:20px;margin-top:10px}
+dialog .x{margin-top:16px;min-height:44px;width:100%;border:0;border-radius:12px;background:var(--rim);color:#0b1a0e;font-family:"Lilita One",sans-serif;font-size:18px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -36,39 +45,59 @@ h1,.ult h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;margin:0}
   <header class="top">
     <div>
       <h1>Ultimate <span>Ability</span> Board</h1>
-      <p>Steal an Anime Pack dungeon ults. Got one that's missing? <a href="https://github.com/SantaClauser21/ult-board/issues/new">Suggest it</a></p>
+      <p>Steal an Anime Pack dungeon ults. Tap a unit to see its ult. Missing one? <a href="https://github.com/SantaClauser21/ult-board/issues/new">Suggest it</a></p>
     </div>
-    <div class="tools">
-      <input id="q" type="search" placeholder="Search ults, units, effects" aria-label="Search">
-      <select id="sort" aria-label="Sort">
-        <option value="new">Newest</option>
-        <option value="dur">Longest duration</option>
-        <option value="az">A–Z</option>
-      </select>
-    </div>
+    <input id="q" type="search" placeholder="Search units or effects" aria-label="Search">
   </header>
-  <p class="count" id="count">Loading…</p>
-  <div class="wall" id="wall"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
 </div>
+
+<dialog id="dlg">
+  <div class="emb" id="dEmb"></div>
+  <h2 id="dName"></h2>
+  <span class="tag" id="dTag"></span>
+  <hr>
+  <div class="fx" id="dFx"></div>
+  <div class="dur" id="dDur"></div>
+  <button class="x" id="dClose">Close</button>
+</dialog>
+
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let items=[];
+const COL={Speed:'#4fc3ff',Defense:'#9b8cff','Wave skip':'#ffc21a',Damage:'#ff6b5e',Healer:'#5ee08a',Random:'#ff8ad8'};
+const col=t=>COL[t]||'#c8d0c4';
+let items=[],type='All';
+const emb=u=>u.img?`<img src="${esc(u.img)}" alt="">`:esc(String(u.name).trim().charAt(0).toUpperCase());
+
+function chips(){
+  const types=['All',...new Set(items.map(u=>u.unit).filter(Boolean))];
+  $('chips').innerHTML=types.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===type}">${esc(t)}</button>`).join('');
+}
 function render(){
-  const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
-  const list=items.filter(u=>!q||[u.name,u.unit,u.effect,u.dungeon].join(' ').toLowerCase().includes(q));
-  list.sort(s==='dur'?(a,b)=>(b.duration||0)-(a.duration||0):s==='az'?(a,b)=>String(a.name).localeCompare(b.name):(a,b)=>String(b.added||'').localeCompare(a.added||''));
-  $('count').textContent=`${list.length} of ${items.length} ults`;
-  $('wall').innerHTML=list.length?list.map(u=>`<article class="ult">
-    <h3>${esc(u.name)}</h3><span class="unit">${esc(u.unit)}</span><hr>
-    <div class="fx">${esc(u.effect)}</div>
-    <div class="meta"><span>${esc(u.dungeon||'')}</span>${u.duration?`<span class="dur">${esc(u.duration)}s</span>`:''}</div>
-  </article>`).join(''):'<div class="empty">No matches.</div>';
+  const q=$('q').value.trim().toLowerCase();
+  const list=items.map((u,i)=>({...u,i})).filter(u=>(type==='All'||u.unit===type)&&(!q||[u.name,u.unit,u.effect].join(' ').toLowerCase().includes(q)));
+  $('grid').innerHTML=list.length?list.map(u=>`<button class="tile" data-i="${u.i}">
+    <span class="emb" style="background:${col(u.unit)}">${emb(u)}</span>
+    <b>${esc(u.name)}</b><span class="tag" style="background:${col(u.unit)}">${esc(u.unit)}</span>
+  </button>`).join(''):'<div class="empty">No matches.</div>';
+}
+function open(u){
+  $('dEmb').style.background=col(u.unit);$('dEmb').innerHTML=emb(u);
+  $('dName').textContent=u.name;
+  $('dTag').textContent=u.unit;$('dTag').style.background=col(u.unit);
+  $('dFx').textContent=u.effect;
+  $('dDur').textContent=u.duration?`Lasts ${u.duration}s`:'';
+  $('dlg').showModal();
 }
 $('q').addEventListener('input',render);
-$('sort').addEventListener('change',render);
-fetch('ults.json').then(r=>r.json()).then(d=>{items=d;render()}).catch(()=>{$('count').textContent='Could not load ults.'});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;chips();render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)open(items[b.dataset.i])});
+$('dClose').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+fetch('ults.json').then(r=>r.json()).then(d=>{items=d;chips();render()}).catch(()=>{$('grid').innerHTML='<div class="empty">Could not load ults.</div>'});
 }
 </script>
 </body>
