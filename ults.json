@@ -13,5 +13,5 @@
   {"name": "Baragon", "unit": "Damage", "effect": "Burns enemies (rest of the ability unknown).", "duration": 0, "dungeon": "", "added": "2026-12-04"},
   {"name": "Ben 10", "unit": "Random", "effect": "Random ability each time: 20% burn (scales from minion health), 1.5x damage buff to every unit, 1.75x dungeon speed, 40% Ultimate charge, or a shield for teammates that nullifies enemy damage.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
   {"name": "Ippo", "unit": "Damage", "effect": "Gives 1.4x damage and 1.5x attack speed to every unit.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
-  {"name": "Grimjaw", "unit": "Speed", "effect": "Gives 2x attack speed to every unit.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Grimjaw", "unit": "Speed", "effect": "Gives 2x attack speed to every unit.", "duration": 0, "dungeon": "", "added": "2026-12-04"}
 ]
