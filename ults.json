@@ -1,10 +1,16 @@
 [
-  {
-    "name": "Omnitrix Shuffle: XLR8",
-    "unit": "Ben 10",
-    "effect": "The dungeon goes x1.75 faster: waves, attacks and skills.",
-    "duration": 15,
-    "dungeon": "",
-    "added": "2026-12-04"
-  }
+  {"name": "Itachi", "unit": "Defense", "effect": "Burns enemies and gives the entire team 65% damage reduction (other players get the buff too).", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Obito", "unit": "Wave skip", "effect": "Skips 2 waves and gives 30% Ultimate charge.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Boruto", "unit": "Speed", "effect": "Speeds up the dungeon 1.5x and increases attack speed 1.3x. Use Minato instead if you have him, or Sanz for a better ability.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Healer ranking", "unit": "Healer", "effect": "Luffy > Marco > Madoka > Whis", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Guy", "unit": "Damage", "effect": "2x damage buff and 1.5x extra max health.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Minato", "unit": "Speed", "effect": "1.5x dungeon speed and team immunity while his Ultimate is active.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Trashiki", "unit": "Defense", "effect": "1.3x health for every unit and 65% team damage reduction.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Sanz", "unit": "Speed", "effect": "2x dungeon speed and faster Ultimate cooldown for himself.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Monster Aizen", "unit": "Wave skip", "effect": "Skips 3 waves and heals.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Hannibal", "unit": "Wave skip", "effect": "Skips 2 waves and skips pity (unconfirmed).", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Loki", "unit": "Damage", "effect": "Gives a 1.75x damage buff.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Baragon", "unit": "Damage", "effect": "Burns enemies (rest of the ability unknown).", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Ben 10", "unit": "Random", "effect": "Random ability each time: 20% burn (scales from minion health), 1.5x damage buff to every unit, 1.75x dungeon speed, 40% Ultimate charge, or a shield for teammates that nullifies enemy damage.", "duration": 0, "dungeon": "", "added": "2026-12-04"},
+  {"name": "Omnitrix Shuffle: XLR8", "unit": "Ben 10", "effect": "The dungeon goes x1.75 faster: waves, attacks and skills.", "duration": 15, "dungeon": "", "added": "2026-12-04"}
 ]
