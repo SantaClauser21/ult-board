@@ -34,7 +34,8 @@ dialog::backdrop{background:#000a}
 dialog h2{font-size:30px;line-height:1.05;text-transform:uppercase;margin-top:10px}
 dialog .emb{margin:auto;width:96px;height:96px;font-size:40px}
 dialog hr{border:0;border-top:2px solid #2c323a;margin:14px 0}
-dialog .fx{font-weight:800;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+dialog .fx{font-weight:800;font-size:18px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-line}
+.kind{font-size:12px;font-weight:800;color:#9aa596}
 dialog .dur{font-family:"Lilita One",sans-serif;color:var(--rim);font-size:20px;margin-top:10px}
 dialog .x{margin-top:16px;min-height:44px;width:100%;border:0;border-radius:12px;background:var(--rim);color:#0b1a0e;font-family:"Lilita One",sans-serif;font-size:18px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -67,27 +68,27 @@ dialog .x{margin-top:16px;min-height:44px;width:100%;border:0;border-radius:12px
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COL={Speed:'#4fc3ff',Defense:'#9b8cff','Wave skip':'#ffc21a',Damage:'#ff6b5e',Healer:'#5ee08a',Random:'#ff8ad8'};
+const COL={'Ult charge':'#ffa94d',Speed:'#4fc3ff',Defense:'#9b8cff','Wave skip':'#ffc21a',Damage:'#ff6b5e',Healer:'#5ee08a',Random:'#ff8ad8'};
 const col=t=>COL[t]||'#c8d0c4';
 let items=[],type='All';
 const emb=u=>u.img?`<img src="${esc(u.img)}" alt="">`:esc(String(u.name).trim().charAt(0).toUpperCase());
 
 function chips(){
-  const types=['All',...new Set(items.map(u=>u.unit).filter(Boolean))];
+  const types=['All',...new Set(items.map(u=>u.kind).filter(Boolean)),...new Set(items.map(u=>u.unit).filter(Boolean))];
   $('chips').innerHTML=types.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===type}">${esc(t)}</button>`).join('');
 }
 function render(){
   const q=$('q').value.trim().toLowerCase();
-  const list=items.map((u,i)=>({...u,i})).filter(u=>(type==='All'||u.unit===type)&&(!q||[u.name,u.unit,u.effect].join(' ').toLowerCase().includes(q)));
+  const list=items.map((u,i)=>({...u,i})).filter(u=>(type==='All'||u.unit===type||u.kind===type)&&(!q||[u.name,u.kind,u.unit,u.effect].join(' ').toLowerCase().includes(q)));
   $('grid').innerHTML=list.length?list.map(u=>`<button class="tile" data-i="${u.i}">
     <span class="emb" style="background:${col(u.unit)}">${emb(u)}</span>
-    <b>${esc(u.name)}</b><span class="tag" style="background:${col(u.unit)}">${esc(u.unit)}</span>
+    <b>${esc(u.name)}</b><span class="tag" style="background:${col(u.unit)}">${esc(u.unit)}</span><span class="kind">${esc(u.kind||'')}</span>
   </button>`).join(''):'<div class="empty">No matches.</div>';
 }
 function open(u){
   $('dEmb').style.background=col(u.unit);$('dEmb').innerHTML=emb(u);
   $('dName').textContent=u.name;
-  $('dTag').textContent=u.unit;$('dTag').style.background=col(u.unit);
+  $('dTag').textContent=u.kind?`${u.kind} · ${u.unit}`:u.unit;$('dTag').style.background=col(u.unit);
   $('dFx').textContent=u.effect;
   $('dDur').textContent=u.duration?`Lasts ${u.duration}s`:'';
   $('dlg').showModal();
